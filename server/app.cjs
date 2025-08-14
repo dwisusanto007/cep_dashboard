@@ -1,5 +1,7 @@
 const express = require('express');
 const cors = require('cors');
+const session = require('express-session');
+const passport = require('./config/passport.cjs');
 require('dotenv').config();
 const connectDB = require('./config/db.cjs');
 
@@ -7,7 +9,25 @@ const app = express();
 
 // Middleware
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true
+}));
+
+// Session middleware
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'fallback_secret',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: false, // Set to true in production with HTTPS
+    maxAge: 24 * 60 * 60 * 1000 // 24 hours
+  }
+}));
+
+// Passport middleware
+app.use(passport.initialize());
+app.use(passport.session());
 
 // Connect to MongoDB if not in test environment
 if (process.env.NODE_ENV !== 'test') {
@@ -19,10 +39,9 @@ app.get('/', (req, res) => {
   res.send('API is running');
 });
 
-// TODO: Add auth and user management routes
 // Auth routes
 const authRoutes = require('./routes/auth.cjs');
-app.use('/api/auth', authRoutes);
+app.use('/auth', authRoutes);
 
 // User management routes (template, bisa dikembangkan)
 const User = require('./models/User.cjs');

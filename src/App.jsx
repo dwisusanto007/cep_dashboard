@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
+import Register from './pages/Register';
 import AdminDashboard from './pages/AdminDashboard';
 import RequireAuth from './pages/RequireAuth';
 
@@ -13,6 +14,11 @@ function App() {
           localStorage.getItem('isAuth') === 'true' ? 
           <Navigate to="/admin" replace /> : 
           <Login />
+        } />
+        <Route path="/register" element={
+          localStorage.getItem('isAuth') === 'true' ? 
+          <Navigate to="/admin" replace /> : 
+          <Register />
         } />
         <Route path="/admin" element={
           <RequireAuth>

@@ -1,14 +1,34 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import GoogleLoginButton from '../components/GoogleLoginButton';
 
 export default function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Check for Google OAuth callback
+  useEffect(() => {
+    const urlParams = new URLSearchParams(location.search);
+    if (urlParams.get('auth') === 'success') {
+      const userParam = urlParams.get('user');
+      if (userParam) {
+        try {
+          const user = JSON.parse(decodeURIComponent(userParam));
+          localStorage.setItem('isAuth', 'true');
+          localStorage.setItem('user', JSON.stringify(user));
+          navigate('/admin', { replace: true });
+        } catch (error) {
+          setError('Error processing Google login');
+        }
+      }
+    }
+  }, [location, navigate]);
 
   // Redirect if already logged in
-  React.useEffect(() => {
+  useEffect(() => {
     if (localStorage.getItem('isAuth') === 'true') {
       navigate('/admin', { replace: true });
     }
@@ -91,6 +111,20 @@ export default function Login() {
                 </div>
               </div>
             </form>
+
+            {(import.meta.env.VITE_GOOGLE_CLIENT_ID && import.meta.env.VITE_GOOGLE_CLIENT_ID !== 'your_google_client_id_here') && (
+              <div className="social-auth-links text-center mt-3 mb-3">
+                <p>- OR -</p>
+                <GoogleLoginButton />
+              </div>
+            )}
+
+            <p className="text-center">
+              <a href="#" className="text-center">I forgot my password</a>
+            </p>
+            <p className="text-center">
+              <a href="/register" className="text-center">Register a new membership</a>
+            </p>
           </div>
         </div>
       </div>
