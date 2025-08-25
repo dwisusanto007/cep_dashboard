@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
+const bcrypt = require('bcryptjs');
 
 const app = express();
 app.use(express.json());
@@ -34,6 +35,38 @@ app.get('/api/users', async (req, res) => {
   try {
     const users = await User.find();
     res.json(users);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Endpoint untuk melihat semua user (sementara, untuk debugging/admin)
+app.get('/api/users/all', async (req, res) => {
+  try {
+    const users = await User.find();
+    res.json(users);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Upload Order CSV route
+const uploadOrderRoutes = require('./routes/uploadOrder.cjs');
+app.use('/api/upload-order', uploadOrderRoutes);
+
+// Endpoint sementara untuk membuat user admin
+app.post('/api/users/create-admin', async (req, res) => {
+  try {
+    const username = 'admin';
+    const password = 'admin123';
+    const role = 'admin';
+    const email = 'admin@localhost';
+    const existing = await User.findOne({ username });
+    if (existing) return res.status(400).json({ error: 'Admin sudah ada' });
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = new User({ username, password: hashedPassword, role, email });
+    await user.save();
+    res.json({ success: true, user });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

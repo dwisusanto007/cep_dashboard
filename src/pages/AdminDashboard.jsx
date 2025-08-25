@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Outlet } from 'react-router-dom';
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -178,6 +178,30 @@ export default function AdminDashboard() {
                   </li>
                 </ul>
               </li>
+              <li className="nav-item">
+                <a href="/admin/upload-order" className="nav-link">
+                  <i className="nav-icon fas fa-file-upload"></i>
+                  <p>Upload Order (CSV)</p>
+                </a>
+              </li>
+              <li className="nav-item">
+                <a href="/admin/mock-upload" className="nav-link">
+                  <i className="nav-icon fas fa-file-upload"></i>
+                  <p>Upload (Mock)</p>
+                </a>
+              </li>
+              <li className="nav-item">
+                <a href="/admin/mock-assign" className="nav-link">
+                  <i className="nav-icon fas fa-user"></i>
+                  <p>Assign Riders (Mock)</p>
+                </a>
+              </li>
+              <li className="nav-item">
+                <a href="/admin/mock-monitor" className="nav-link">
+                  <i className="nav-icon fas fa-map"></i>
+                  <p>Monitor (Mock)</p>
+                </a>
+              </li>
             </ul>
           </nav>
         </div>
@@ -185,125 +209,7 @@ export default function AdminDashboard() {
 
       {/* Content Wrapper. Contains page content */}
       <div className="content-wrapper" style={{ minHeight: '100vh' }}>
-        <div className="content-header">
-          <div className="container-fluid">
-            <div className="row mb-2">
-              <div className="col-sm-6">
-                <h1 className="m-0">Dashboard</h1>
-              </div>
-            </div>
-          </div>
-        </div>
-        <section className="content">
-          <div className="container-fluid">
-            {/* Info Boxes */}
-            <div className="row">
-              <div className="col-lg-3 col-6">
-                <div className="small-box bg-info">
-                  <div className="inner">
-                    <h3>150</h3>
-                    <p>New Users</p>
-                  </div>
-                  <div className="icon">
-                    <i className="fas fa-user-plus"></i>
-                  </div>
-                  <a href="#" className="small-box-footer">More info <i className="fas fa-arrow-circle-right"></i></a>
-                </div>
-              </div>
-              <div className="col-lg-3 col-6">
-                <div className="small-box bg-success">
-                  <div className="inner">
-                    <h3>53<sup style={{ fontSize: '20px' }}>%</sup></h3>
-                    <p>Activity Rate</p>
-                  </div>
-                  <div className="icon">
-                    <i className="fas fa-chart-line"></i>
-                  </div>
-                  <a href="#" className="small-box-footer">More info <i className="fas fa-arrow-circle-right"></i></a>
-                </div>
-              </div>
-              <div className="col-lg-3 col-6">
-                <div className="small-box bg-warning">
-                  <div className="inner">
-                    <h3>44</h3>
-                    <p>Active Users</p>
-                  </div>
-                  <div className="icon">
-                    <i className="fas fa-users"></i>
-                  </div>
-                  <a href="#" className="small-box-footer">More info <i className="fas fa-arrow-circle-right"></i></a>
-                </div>
-              </div>
-              <div className="col-lg-3 col-6">
-                <div className="small-box bg-danger">
-                  <div className="inner">
-                    <h3>65</h3>
-                    <p>Unique Visitors</p>
-                  </div>
-                  <div className="icon">
-                    <i className="fas fa-chart-pie"></i>
-                  </div>
-                  <a href="#" className="small-box-footer">More info <i className="fas fa-arrow-circle-right"></i></a>
-                </div>
-              </div>
-            </div>
-
-            {/* Charts Row */}
-            <div className="row">
-              <div className="col-md-6">
-                <div className="card">
-                  <div className="card-header">
-                    <h3 className="card-title">
-                      <i className="fas fa-chart-bar mr-1"></i>
-                      User Activity
-                    </h3>
-                  </div>
-                  <div className="card-body">
-                    <div className="chart" style={{ height: '300px', position: 'relative' }}>
-                      {/* Add chart here */}
-                      <div className="d-flex justify-content-center align-items-center h-100">
-                        <p className="text-muted">Chart will be implemented here</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="col-md-6">
-                <div className="card">
-                  <div className="card-header">
-                    <h3 className="card-title">
-                      <i className="fas fa-table mr-1"></i>
-                      Latest Users
-                    </h3>
-                  </div>
-                  <div className="card-body p-0">
-                    <table className="table table-striped">
-                      <thead>
-                        <tr>
-                          <th>Username</th>
-                          <th>Role</th>
-                          <th>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>admin</td>
-                          <td>Administrator</td>
-                          <td><span className="badge bg-success">Active</span></td>
-                        </tr>
-                        <tr>
-                          <td>user1</td>
-                          <td>User</td>
-                          <td><span className="badge bg-warning">Pending</span></td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Outlet />
       </div>
 
       {/* Main Footer */}
